@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Santos - Adalet Bakanlığı (DOY)</title>
+    <style>
+        /* Modern ve Kurumsal Renk Paleti */
+        :root {
+            --bg-color: #11141a;
+            --card-bg: #1b2028;
+            --primary-color: #c5a059; /* Altın / Saray Rengi */
+            --text-color: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Navigasyon Barı */
+        nav {
+            background-color: #0b0d11;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Bölümü (Giriş) */
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(17, 20, 26, 0.9), rgba(17, 20, 26, 0.95)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920') no-repeat center center/cover;
+            border-bottom: 1px solid #232934;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Ana İçerik Alanı */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .sections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid #232934;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Form Tasarımları */
+        .form-section {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-top: 3rem;
+            border: 1px solid #232934;
+            display: none; /* Varsayılan olarak gizli, JS ile açılacak */
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.8rem;
+            background-color: var(--bg-color);
+            border: 1px solid #334155;
+            color: var(--text-color);
+            border-radius: 4px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: #11141a;
+            border: none;
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #e5b869;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: #0b0d11;
+            color: var(--text-muted);
+            margin-top: 5rem;
+            border-top: 1px solid #232934;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigasyon -->
+    <nav>
+        <div class="logo">LS DEPARTMENT OF JUSTICE</div>
+        <ul>
+            <li><a href="#" onclick="showSection('home')">Ana Sayfa</a></li>
+            <li><a href="#" onclick="showSection('basvuru')">Baro Başvurusu</a></li>
+            <li><a href="#" onclick="showSection('dava')">Dava Talebi</a></li>
+        </ul>
+    </nav>
+
+    <!-- Giriş Bölümü -->
+    <header class="hero">
+        <h1>Adalet Mülkün Temelidir</h1>
+        <p>Los Santos Adalet Bakanlığı resmi portalına hoş geldiniz. Kanunların koruyucusu, adaletin sesi.</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Ana Sayfa Kartları -->
+        <div id="home-section" class="sections-grid">
+            <div class="card">
+                <h2>Anayasa & Ceza Kanunu</h2>
+                <p>Sunucumuzda geçerli olan tüm ceza süreleri, para cezaları ve hak mahrumiyetleri güncel listesine buradan ulaşabilirsiniz.</p>
+                <br>
+                <button onclick="alert('Ceza Kanunu yakında eklenecek!')">Kanunu İncele</button>
+            </div>
+            <div class="card">
+                <h2>Aktif Hakim & Savcılar</h2>
+                <p>Şehirde görev yapan güncel adalet sarayı personelleri, başsavcılar ve baro başkanının listesi.</p>
+                <br>
+                <button onclick="alert('Personel listesi güncelleniyor.')">Listeyi Gör</button>
+            </div>
+            <div class="card">
+                <h2>Baro Sicil Kaydı</h2>
+                <p>Şehirde yasal olarak avukatlık yapmaya yetkili, baroya kayıtlı aktif avukatların listesi.</p>
+                <br>
+                <button onclick="alert('Baro kaydı yükleniyor...')">Sicile Bak</button>
+            </div>
+        </div>
+
+        <!-- Baro Başvuru Formu -->
+        <div id="basvuru-section" class="form-section">
+            <h2>Avukatlık / Baro Başvuru Formu</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Adalet bakanlığı bünyesinde çalışmak veya serbest avukat olmak için formu doldurun.</p>
+            <form id="baroForm" onsubmit="sendToDiscord(event, 'Baro Başvurusu')">
+                <div class="form-group">
+                    <label>İsim Soyisim (IC):</label>
+                    <input type="text" id="basvuruAd" required placeholder="Örn: John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Telefon Numarası:</label>
+                    <input type="text" id="basvuruTel" required placeholder="Örn: 555-1234">
+                </div>
+                <div class="form-group">
+                    <label>Neden Avukat Olmak İstiyorsunuz?:</label>
+                    <textarea id="basvuruNeden" rows="4" required placeholder="Kendinizi ve motivasyonunuzu açıklayın..."></textarea>
+                </div>
+                <button type="submit">Başvuruyu Gönder</button>
+            </form>
+        </div>
+
+        <!-- Dava Açma Formu -->
+        <div id="dava-section" class="form-section">
+            <h2>Dava Açma Talebi (Dilekçe)</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Bir şahıs veya kurum hakkında şikayetçi olmak ve mahkeme süreci başlatmak için doldurun.</p>
+            <form id="davaForm" onsubmit="sendToDiscord(event, 'Dava Talebi')">
+                <div class="form-group">
+                    <label>Davacının Adı Soyadı:</label>
+                    <input type="text" id="davaciAd" required>
+                </div>
+                <div class="form-group">
+                    <label>Davalı (Şikayetçi Olunan Kişi/Kurum):</label>
+                    <input type="text" id="davaliAd" required>
+                </div>
+                <div class="form-group">
+                    <label>Olay Tarihi ve Özeti:</label>
+                    <textarea id="davaOzet" rows="5" required placeholder="Olay nasıl gerçekleşti? Hak ihlali nedir?"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Kanıtlar (Fotoğraf/Video Linkleri):</label>
+                    <input type="text" id="davaKanit" placeholder="Imgur, YouTube vb. linkleri giriniz">
+                </div>
+                <button type="submit">Dilekçeyi Gönder</button>
+            </form>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Los Santos Adalet Bakanlığı. Tüm Hakları Saklıdır ROL GEREĞİDİR.</p>
+    </footer>
+
+    <!-- JavaScript ile Dinamik Sayfa Geçişleri -->
+    <script>
+        function showSection(sectionName) {
+            // Önce tüm formları ve ana sayfayı gizle
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('basvuru-section').classList.remove('active');
+            document.getElementById('dava-section').classList.remove('active');
+
+            // Tıklanana göre ilgili yeri göster
+            if(sectionName === 'home') {
+                document.getElementById('home-section').style.display = 'grid';
+            } else if(sectionName === 'basvuru') {
+                document.getElementById('basvuru-section').classList.add('active');
+            } else if(sectionName === 'dava') {
+                document.getElementById('dava-section').classList.add('active');
+            }
+        }
+
+        // Formları Discord Webhook'una Bağlama Fonksiyonu
+        function sendToDiscord(event, formType) {
+            event.preventDefault();
+            
+            // BURAYA KENDİ DISCORD WEBHOOK LINKINI YAPIŞTIRMALISIN
+            const webhookURL = "YOUR_DISCORD_WEBHOOK_URL_HERE"; 
+
+            if(webhookURL === "YOUR_DISCORD_WEBHOOK_URL_HERE") {
+                alert("Sistem entegrasyonu tamamlanmadı! Lütfen kod içerisindeki Discord Webhook linkini güncelleyin.");
+                return;
+            }
+
+            let embedData = {
+                title: `🏛️ Yeni ${formType} Geldi!`,
+                color: 12951641, // Altın sarısı hex kodu decimal hali
+                fields: []
+            };
+
+            if(formType === 'Baro Başvurusu') {
+                embedData.fields = [
+                    { name: "Ad Soyad (IC)", value: document.getElementById('basvuruAd').value, inline: true },
+                    { name: "Telefon", value: document.getElementById('basvuruTel').value, inline: true },
+                    { name: "Açıklama/Neden", value: document.getElementById('basvuruNeden').value }
+                ];
+            } else {
+                embedData.fields = [
+                    { name: "Davacı", value: document.getElementById('davaciAd').value, inline: true },
+                    { name: "Davalı", value: document.getElementById('davaliAd').value, inline: true },
+                    { name: "Olay Özeti", value: document.getElementById('davaOzet').value },
+                    { name: "Kanıtlar", value: document.getElementById('davaKanit').value || "Kanıt belirtilmedi." }
+                ];
+            }
+
+            // Discord'a POST isteği atıyoruz
+            fetch(webhookURL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ embeds: [embedData] })
+            })
+            .then(() => {
+                alert("Başvurunuz başarıyla Adalet Bakanlığı arşivlerine iletildi!");
+                event.target.reset(); // Formu temizler
+                showSection('home');  // Ana sayfaya döner
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Bir hata oluştu, lütfen daha sonra tekrar deneyin.");
+            });
+        }
+    </script>
+</body>
+</html>
